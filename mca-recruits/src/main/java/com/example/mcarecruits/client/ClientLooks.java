@@ -71,7 +71,18 @@ public final class ClientLooks {
     }
 
     public static boolean hasLook(AbstractRecruitEntity recruit) {
-        return LOOKS.containsKey(recruit.getUUID());
+        return hasLook(recruit.getUUID());
+    }
+
+    public static boolean hasLook(UUID recruitId) {
+        return LOOKS.containsKey(recruitId);
+    }
+
+    /** The recruit a hidden MCA villager stands in for, or null if it isn't one of ours. */
+    @Nullable
+    public static AbstractRecruitEntity recruitFor(Object villager) {
+        if (!(villager instanceof Entity entity) || !STAND_INS.containsValue(villager)) return null;
+        return entity.level().getEntity(entity.getId()) instanceof AbstractRecruitEntity recruit ? recruit : null;
     }
 
     /** The MCA renderer if this entity is a recruit with a working MCA look, otherwise null. */

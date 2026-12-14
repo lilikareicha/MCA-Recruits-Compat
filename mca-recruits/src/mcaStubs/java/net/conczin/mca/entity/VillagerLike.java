@@ -1,6 +1,7 @@
 package net.conczin.mca.entity;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.MutableComponent;
 
 /** Compile-only outline of MCA's VillagerLike. Only the methods MCA Recruits calls. */
 public interface VillagerLike<E> {
@@ -13,6 +14,10 @@ public interface VillagerLike<E> {
     }
 
     default float getRawHorizontalScaleFactor() {
+        throw new UnsupportedOperationException("stub");
+    }
+
+    default MutableComponent getProfessionText() {
         throw new UnsupportedOperationException("stub");
     }
 

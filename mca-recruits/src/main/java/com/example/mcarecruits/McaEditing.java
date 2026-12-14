@@ -22,8 +22,11 @@ import java.util.function.Consumer;
 public final class McaEditing {
     private static final double MAX_DISTANCE_SQR = 32 * 32;
 
-    /** Age keys of the editor data (vanilla age, MCA age state), top level and nested (older MCA). */
-    private static final String[] AGE_KEYS = {"Age", "AgeState"};
+    /**
+     * Editor data players can't change on recruits: age, personality, traits, and the debug page
+     * values (mood, hearts/memories, infection). Removed at top level and nested (older MCA).
+     */
+    private static final String[] LOCKED_KEYS = {"Age", "AgeState", "Personality", "Traits", "Mood", "Memories", "InfectionProgress"};
     private static final String MCA_DATA_KEY = "MCAData";
 
     private McaEditing() {
@@ -44,15 +47,15 @@ public final class McaEditing {
         return entity;
     }
 
-    /** A copy of the editor data with every age value removed, so a recruit's age can't be changed. */
-    public static CompoundTag withoutAge(CompoundTag data) {
+    /** A copy of the editor data without the locked values, so the editor can't change them. */
+    public static CompoundTag withoutLockedValues(CompoundTag data) {
         CompoundTag patch = data.copy();
-        for (String key : AGE_KEYS) {
+        for (String key : LOCKED_KEYS) {
             patch.remove(key);
         }
         if (patch.contains(MCA_DATA_KEY, Tag.TAG_COMPOUND)) {
             CompoundTag mcaData = patch.getCompound(MCA_DATA_KEY);
-            for (String key : AGE_KEYS) {
+            for (String key : LOCKED_KEYS) {
                 mcaData.remove(key);
             }
         }
@@ -79,9 +82,11 @@ public final class McaEditing {
             mcaSave.accept(standIn);
 
             CompoundTag newLook = ((VillagerLike<?>) standIn).toNbtForConversion();
-            // Belt and braces: whatever the editor sent, the recruit keeps its age.
-            if (oldLook.contains("AgeState")) {
-                newLook.put("AgeState", oldLook.get("AgeState").copy());
+            // Belt and braces: whatever the editor sent, the locked values stay as they were.
+            for (String key : LOCKED_KEYS) {
+                if (oldLook.contains(key)) {
+                    newLook.put(key, oldLook.get(key).copy());
+                }
             }
             McaLook.set(recruit, newLook);
 

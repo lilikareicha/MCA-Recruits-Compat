@@ -42,10 +42,10 @@ public final class ClientEvents {
         }
 
         /**
-         * Adds an "Appearance" button to the recruit inventory screen of MCA recruits, under the
-         * right-hand column of command buttons. It opens MCA's own villager editor on the recruit;
-         * the editor's Library button opens MCA's Skin Library for custom outfits and hair. Below it,
-         * "Interact" opens MCA's interaction screen.
+         * Adds two buttons to the recruit inventory screen of MCA recruits, under the command
+         * buttons: "Appearance" (left column) opens MCA's own villager editor on the recruit, whose
+         * Library button opens MCA's Skin Library; "Interact" (right column) opens MCA's
+         * interaction screen.
          */
         @SubscribeEvent
         public static void addAppearanceButton(ScreenEvent.Init.Post event) {
@@ -55,7 +55,10 @@ public final class ClientEvents {
             if (recruit == null || minecraft.player == null || !ClientLooks.hasLook(recruit)) return;
             boolean canEdit = minecraft.player.getUUID().equals(recruit.getOwnerUUID()) || minecraft.player.hasPermissions(2);
 
-            int x = screen.getGuiLeft() + 180;
+            // Row 7 of both command button columns is free in Recruits' screen (row 8 on the right
+            // is Promote / Special): Appearance on the left, Interact on the right.
+            int leftX = screen.getGuiLeft() + 180 - 270;
+            int rightX = screen.getGuiLeft() + 180;
             int y = screen.getGuiTop() + 10 + 25 * 7;
 
             if (canEdit) {
@@ -64,7 +67,7 @@ public final class ClientEvents {
                     if (mc.player == null) return;
                     mc.player.closeContainer();
                     mc.setScreen(new VillagerEditorScreen(recruit.getUUID(), mc.player.getUUID()));
-                }).bounds(x, y, 80, 20).build());
+                }).bounds(leftX, y, 80, 20).build());
             }
 
             // MCA's interaction screen: talk, dialogue, gifts, hearts and mood.
@@ -74,7 +77,7 @@ public final class ClientEvents {
                 if (mc.player == null || villager == null) return;
                 mc.player.closeContainer();
                 mc.setScreen(new InteractScreen(villager));
-            }).bounds(x, y + 25, 80, 20).build());
+            }).bounds(rightX, y, 80, 20).build());
         }
     }
 }

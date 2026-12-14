@@ -2,7 +2,7 @@
 
 Villagers from MCA Reborn keep their look and name when Villager Recruits turns them into recruits.
 
-Status: 1.3.0, not compiled or tested yet.
+Status: 1.4.0, not compiled or tested yet.
 
 ## What it does
 - When an MCA villager becomes a recruit (work table, hiring through a noble, or becoming a noble),
@@ -15,13 +15,14 @@ Status: 1.3.0, not compiled or tested yet.
   (to you or to villagers), parents and children stay linked to it. When the recruit dies, its
   family is told like for a villager: the node is marked deceased, relatives grieve and a spouse
   becomes a widow or widower.
-- Appearance (1.2): an "Appearance" button under the right-hand command buttons in the recruit
-  inventory screen opens MCA's own villager editor on the recruit: body, face, skin, eyes, hair,
-  clothes, name, traits and family tree fields, exactly like for an MCA villager. Its Library button
+- Appearance (1.2, 1.4): an "Appearance" button under the left-hand command buttons in the recruit
+  inventory screen opens MCA's own villager editor on the recruit, with only the General and Body
+  pages (body, face, skin, eyes, hair, clothes, name, family tree fields). Its Library button
   opens MCA's Skin Library, so custom outfits and hair from it work too. The button only shows for
-  the recruit's owner (or an operator). Profession and age changes in the editor are ignored for
-  recruits.
-- Interact (1.3): an "Interact" button under Appearance opens MCA's interaction screen: talk and
+  the recruit's owner (or an operator). Age, profession, personality, traits and debug values (mood,
+  hearts, infection) can't be changed for recruits; the server ignores them too.
+- Interact (1.3): an "Interact" button under the right-hand command buttons (above Promote) opens
+  MCA's interaction screen, which shows the recruit type (Recruit, Bowman...) instead of a job: talk and
   dialogue choices, gifts, adopt, divorce, and the hearts, mood and personality they change, saved on
   the recruit. Buttons that would move or control the villager (follow, stay, chores, go home, trade,
   inventory, ride, procreate...) are blocked with a message; use the Recruits commands for those.

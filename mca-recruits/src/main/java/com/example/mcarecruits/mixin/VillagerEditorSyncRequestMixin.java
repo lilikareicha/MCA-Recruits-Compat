@@ -18,7 +18,7 @@ import java.util.UUID;
 /**
  * When MCA's editor (or the Skin Library through it) saves changes for a recruit, MCA's own save
  * code runs on the recruit's hidden MCA villager, and the result goes back onto the recruit.
- * Profession and age changes are ignored for recruits.
+ * Profession, age, personality, traits and debug values (mood, hearts, infection) are ignored for recruits.
  */
 @Mixin(VillagerEditorSyncRequest.class)
 public abstract class VillagerEditorSyncRequestMixin {
@@ -44,7 +44,7 @@ public abstract class VillagerEditorSyncRequestMixin {
         ci.cancel();
         if ("profession".equals(command())) return;
 
-        CompoundTag patch = McaEditing.withoutAge(data());
+        CompoundTag patch = McaEditing.withoutLockedValues(data());
         McaEditing.edit(recruit, player, standIn -> saveEntity(player, standIn, patch));
     }
 }

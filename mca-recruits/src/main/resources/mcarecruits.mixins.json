@@ -12,7 +12,9 @@
     "McaInteractionMessagesMixin"
   ],
   "client": [
-    "client.EntityRenderDispatcherMixin"
+    "client.EntityRenderDispatcherMixin",
+    "client.VillagerEditorScreenMixin",
+    "client.InteractScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
