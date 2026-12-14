@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.example.mcarecruits.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractRecruitEntityMixin",
+    "VillagerEventsMixin",
+    "GetVillagerRequestMixin",
+    "VillagerEditorSyncRequestMixin"
+  ],
+  "client": [
+    "client.EntityRenderDispatcherMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
