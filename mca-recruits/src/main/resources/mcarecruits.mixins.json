@@ -6,7 +6,10 @@
     "AbstractRecruitEntityMixin",
     "VillagerEventsMixin",
     "GetVillagerRequestMixin",
-    "VillagerEditorSyncRequestMixin"
+    "VillagerEditorSyncRequestMixin",
+    "GetInteractDataRequestMixin",
+    "InteractionVillagerMessageMixin",
+    "McaInteractionMessagesMixin"
   ],
   "client": [
     "client.EntityRenderDispatcherMixin"

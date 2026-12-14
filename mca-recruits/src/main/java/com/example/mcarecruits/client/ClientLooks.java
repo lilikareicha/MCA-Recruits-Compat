@@ -33,13 +33,35 @@ public final class ClientLooks {
 
     public static void receive(LookPayload payload) {
         UUID id = payload.recruit();
-        STAND_INS.remove(id);
         FAILED.remove(id);
         if (payload.look().isEmpty()) {
             LOOKS.remove(id);
-        } else {
-            LOOKS.put(id, payload.look());
+            STAND_INS.remove(id);
+            return;
         }
+        LOOKS.put(id, payload.look());
+
+        // Update the existing stand-in in place, so an open MCA screen (interaction screen:
+        // hearts, mood) shows the change right away.
+        VillagerLike<?> standIn = STAND_INS.get(id);
+        if (standIn != null) {
+            try {
+                standIn.readNbtForConversion(payload.look().copy());
+            } catch (Exception e) {
+                STAND_INS.remove(id);
+            }
+        }
+    }
+
+    /** The hidden MCA villager for this recruit, kept in step with its position and name. */
+    @Nullable
+    public static VillagerLike<?> interactionTarget(AbstractRecruitEntity recruit) {
+        VillagerLike<?> villager = standInFor(recruit);
+        if (villager instanceof Entity entity) {
+            entity.moveTo(recruit.getX(), recruit.getY(), recruit.getZ(), recruit.getYRot(), recruit.getXRot());
+            entity.setCustomName(recruit.getCustomName());
+        }
+        return villager;
     }
 
     static void clear() {
@@ -72,7 +94,11 @@ public final class ClientLooks {
 
         try {
             VillagerLike<?> villager = McaLook.standIn(recruit.level(), look);
-            if (villager != null) {
+            if (villager instanceof Entity entity) {
+                // Same UUID and entity id as the recruit, so MCA's screens address the recruit.
+                entity.setUUID(recruit.getUUID());
+                entity.setId(recruit.getId());
+                entity.setCustomName(recruit.getCustomName());
                 STAND_INS.put(id, villager);
                 return villager;
             }

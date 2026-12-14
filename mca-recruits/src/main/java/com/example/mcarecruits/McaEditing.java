@@ -3,6 +3,7 @@ package com.example.mcarecruits;
 import com.talhanation.recruits.entities.AbstractRecruitEntity;
 import net.conczin.mca.entity.VillagerLike;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -20,6 +21,10 @@ import java.util.function.Consumer;
  */
 public final class McaEditing {
     private static final double MAX_DISTANCE_SQR = 32 * 32;
+
+    /** Age keys of the editor data (vanilla age, MCA age state), top level and nested (older MCA). */
+    private static final String[] AGE_KEYS = {"Age", "AgeState"};
+    private static final String MCA_DATA_KEY = "MCAData";
 
     private McaEditing() {
     }
@@ -39,6 +44,21 @@ public final class McaEditing {
         return entity;
     }
 
+    /** A copy of the editor data with every age value removed, so a recruit's age can't be changed. */
+    public static CompoundTag withoutAge(CompoundTag data) {
+        CompoundTag patch = data.copy();
+        for (String key : AGE_KEYS) {
+            patch.remove(key);
+        }
+        if (patch.contains(MCA_DATA_KEY, Tag.TAG_COMPOUND)) {
+            CompoundTag mcaData = patch.getCompound(MCA_DATA_KEY);
+            for (String key : AGE_KEYS) {
+                mcaData.remove(key);
+            }
+        }
+        return patch;
+    }
+
     /** The owner, or an operator, nearby. */
     public static boolean canEdit(ServerPlayer player, AbstractRecruitEntity recruit) {
         return player.distanceToSqr(recruit) <= MAX_DISTANCE_SQR
@@ -52,12 +72,17 @@ public final class McaEditing {
     public static void edit(AbstractRecruitEntity recruit, ServerPlayer player, Consumer<Entity> mcaSave) {
         if (!canEdit(player, recruit)) return;
         try {
+            CompoundTag oldLook = McaLook.get(recruit);
             Entity standIn = standInFor(recruit);
-            if (standIn == null) return;
+            if (oldLook == null || standIn == null) return;
 
             mcaSave.accept(standIn);
 
             CompoundTag newLook = ((VillagerLike<?>) standIn).toNbtForConversion();
+            // Belt and braces: whatever the editor sent, the recruit keeps its age.
+            if (oldLook.contains("AgeState")) {
+                newLook.put("AgeState", oldLook.get("AgeState").copy());
+            }
             McaLook.set(recruit, newLook);
 
             Component name = standIn.getCustomName();

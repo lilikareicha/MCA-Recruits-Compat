@@ -1,3 +1,5 @@
 {
-  "mcarecruits.appearance.button": "Appearance"
+  "mcarecruits.appearance.button": "Appearance",
+  "mcarecruits.interact.button": "Interact",
+  "mcarecruits.interact.use_recruit_commands": "Use the Recruits commands for that"
 }

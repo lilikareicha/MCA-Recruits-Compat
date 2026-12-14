@@ -2,7 +2,7 @@
 
 Villagers from MCA Reborn keep their look and name when Villager Recruits turns them into recruits.
 
-Status: 1.2.0, not compiled or tested yet.
+Status: 1.3.0, not compiled or tested yet.
 
 ## What it does
 - When an MCA villager becomes a recruit (work table, hiring through a noble, or becoming a noble),
@@ -19,7 +19,12 @@ Status: 1.2.0, not compiled or tested yet.
   inventory screen opens MCA's own villager editor on the recruit: body, face, skin, eyes, hair,
   clothes, name, traits and family tree fields, exactly like for an MCA villager. Its Library button
   opens MCA's Skin Library, so custom outfits and hair from it work too. The button only shows for
-  the recruit's owner (or an operator). Profession changes in the editor are ignored for recruits.
+  the recruit's owner (or an operator). Profession and age changes in the editor are ignored for
+  recruits.
+- Interact (1.3): an "Interact" button under Appearance opens MCA's interaction screen: talk and
+  dialogue choices, gifts, adopt, divorce, and the hearts, mood and personality they change, saved on
+  the recruit. Buttons that would move or control the villager (follow, stay, chores, go home, trade,
+  inventory, ride, procreate...) are blocked with a message; use the Recruits commands for those.
 
 ## Build it online (no installs)
 1. Make a new GitHub repository, for example `mca-recruits`.
