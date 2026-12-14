@@ -2,7 +2,7 @@
 
 Villagers from MCA Reborn keep their look and name when Villager Recruits turns them into recruits.
 
-Status: 1.4.0, not compiled or tested yet.
+Status: 1.5.0, not compiled or tested yet.
 
 ## What it does
 - When an MCA villager becomes a recruit (work table, hiring through a noble, or becoming a noble),
@@ -27,6 +27,28 @@ Status: 1.4.0, not compiled or tested yet.
   the recruit. Buttons that would move or control the villager (follow, stay, chores, go home, trade,
   inventory, ride, procreate...) are blocked with a message; use the Recruits commands for those.
 
+### 1.5
+- Rings, bouquet: sneak + right-click an MCA recruit with a wedding ring, engagement ring, bouquet or
+  matchmaker's ring to give it (proposals, engagement, marriage), or use gift mode in Interact.
+- Needle and thread / comb: sneak + right-click (owner) opens MCA's clothing / hair screen.
+- Talk shortcut: press G (rebindable, "Talk to MCA recruit") while looking at an MCA recruit. Players
+  who don't own the recruit can also sneak + right-click with an empty hand.
+- Gifts are kept: accepted gifts go into the recruit's inventory (or drop if it's full).
+- Widowing: when a recruit's spouse (villager or recruit) dies, the recruit is widowed, even if it's
+  in an unloaded area.
+- Renames: renaming a recruit (Recruits rename screen or name tag) renames it in the family tree and
+  its MCA village.
+- Residents and tracker: hired MCA recruits stay residents of their MCA village (removed when they
+  die) and keep updating their position for MCA's villager tracker.
+- Random MCA looks for recruits that weren't villagers (patrols, recruits bought from nobles, spawn
+  eggs, recruits from before this mod).
+- Team colours: recruits in a faction wear a sash and armband in the faction's unit colour, over
+  their clothes or over the chestplate.
+- Family morale: Resistance I while a living relative (spouse, parent, child, sibling, or a player
+  spouse) is within 16 blocks. Mourning: Weakness I for a minute when a relative dies, and the owner
+  gets a message.
+- Config: serverconfig/mcarecruits-server.toml (per world) and config/mcarecruits-client.toml.
+
 ## Build it online (no installs)
 1. Make a new GitHub repository, for example `mca-recruits`.
 2. Upload everything in this folder, including the hidden `.github` folder.
@@ -45,9 +67,5 @@ renames one of them, the game logs an error and recruits fall back to the Recrui
 (or, for a renamed method, the mod needs an update).
 
 ## Not done yet
-- Recruits' team colour and companion clothing are not drawn over MCA recruits.
-- Recruits hired with 1.0 got a new ID, so they have no family links. Only villagers hired with 1.1
-  or later keep them.
-- MCA's villager-only actions (talking, gifts, whistle to call your spouse) don't work on recruits.
-- If a recruit's MCA spouse (a villager) dies, the recruit's own entry isn't changed to widowed.
-- Renaming a recruit doesn't rename it in the family tree.
+- Recruits hired with 1.0 have no family links (they got a new ID).
+- Recruits with a random look have no MCA family, village or tracker entry.

@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -23,10 +24,16 @@ public final class McaEditing {
     private static final double MAX_DISTANCE_SQR = 32 * 32;
 
     /**
-     * Editor data players can't change on recruits: age, personality, traits, and the debug page
-     * values (mood, hearts/memories, infection). Removed at top level and nested (older MCA).
+     * Editor data players can't change on recruits (config lockedEditorFields; by default age,
+     * personality, traits and the debug values). Removed at top level and nested (older MCA).
      */
-    private static final String[] LOCKED_KEYS = {"Age", "AgeState", "Personality", "Traits", "Mood", "Memories", "InfectionProgress"};
+    private static List<String> lockedKeys() {
+        try {
+            return List.copyOf(Config.LOCKED_EDITOR_FIELDS.get());
+        } catch (IllegalStateException notLoaded) {
+            return List.of("Age", "AgeState", "Personality", "Traits", "Mood", "Memories", "InfectionProgress");
+        }
+    }
     private static final String MCA_DATA_KEY = "MCAData";
 
     private McaEditing() {
@@ -50,12 +57,13 @@ public final class McaEditing {
     /** A copy of the editor data without the locked values, so the editor can't change them. */
     public static CompoundTag withoutLockedValues(CompoundTag data) {
         CompoundTag patch = data.copy();
-        for (String key : LOCKED_KEYS) {
+        List<String> locked = lockedKeys();
+        for (String key : locked) {
             patch.remove(key);
         }
         if (patch.contains(MCA_DATA_KEY, Tag.TAG_COMPOUND)) {
             CompoundTag mcaData = patch.getCompound(MCA_DATA_KEY);
-            for (String key : LOCKED_KEYS) {
+            for (String key : locked) {
                 mcaData.remove(key);
             }
         }
@@ -64,7 +72,8 @@ public final class McaEditing {
 
     /** The owner, or an operator, nearby. */
     public static boolean canEdit(ServerPlayer player, AbstractRecruitEntity recruit) {
-        return player.distanceToSqr(recruit) <= MAX_DISTANCE_SQR
+        return Config.get(Config.APPEARANCE_EDITING)
+                && player.distanceToSqr(recruit) <= MAX_DISTANCE_SQR
                 && (player.getUUID().equals(recruit.getOwnerUUID()) || player.hasPermissions(2));
     }
 
@@ -83,7 +92,7 @@ public final class McaEditing {
 
             CompoundTag newLook = ((VillagerLike<?>) standIn).toNbtForConversion();
             // Belt and braces: whatever the editor sent, the locked values stay as they were.
-            for (String key : LOCKED_KEYS) {
+            for (String key : lockedKeys()) {
                 if (oldLook.contains(key)) {
                     newLook.put(key, oldLook.get(key).copy());
                 }

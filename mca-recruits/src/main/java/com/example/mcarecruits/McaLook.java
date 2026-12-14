@@ -8,6 +8,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -44,6 +45,23 @@ public final class McaLook {
 
     public static void set(AbstractRecruitEntity recruit, CompoundTag look) {
         recruit.getPersistentData().put(KEY, look);
+    }
+
+    /** A new random MCA look (genes, skin, clothes, hair, personality, traits) for a recruit. */
+    @Nullable
+    public static CompoundTag randomLook(AbstractRecruitEntity recruit) {
+        boolean female = recruit.getRandom().nextBoolean();
+        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(
+                ResourceLocation.fromNamespaceAndPath("mca", female ? "female_villager" : "male_villager"));
+        Entity entity = type.create(recruit.level());
+        if (!(entity instanceof VillagerLike<?> villager)) return null;
+
+        // MCA picks skin tone from the biome and height, so put the villager where the recruit is.
+        entity.moveTo(recruit.getX(), recruit.getY(), recruit.getZ(), recruit.getYRot(), recruit.getXRot());
+        // A name stops MCA from picking one; the recruit keeps its own name anyway.
+        entity.setCustomName(recruit.getCustomName() != null ? recruit.getCustomName() : recruit.getName());
+        villager.initialize(MobSpawnType.NATURAL);
+        return villager.toNbtForConversion();
     }
 
     /**

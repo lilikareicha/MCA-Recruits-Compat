@@ -54,6 +54,9 @@ public class McaRecruitRenderer extends HumanoidMobRenderer<AbstractRecruitEntit
         addLayer(new FaceLayer<>(this, visibleModel(VillagerEntityModelMCA.bodyData(new CubeDeformation(0.01F))), "normal"));
         addLayer(new ClothingLayer<>(this, visibleModel(VillagerEntityModelMCA.bodyData(new CubeDeformation(0.0625F))), "normal"));
         addLayer(new HairLayer<>(this, visibleModel(VillagerEntityModelMCA.hairData(new CubeDeformation(0.125F)))));
+
+        // Faction colour sash and armband, over clothes or armour.
+        addLayer(new TeamColorLayer(this));
     }
 
     private static PlayerEntityExtendedModel<AbstractRecruitEntity> visibleModel(MeshDefinition mesh) {
