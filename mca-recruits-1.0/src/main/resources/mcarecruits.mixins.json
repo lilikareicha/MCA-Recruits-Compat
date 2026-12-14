@@ -1,8 +1,0 @@
-{
-  "required": true,
-  "package": "com.example.mcarecruits.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "mixins": ["AbstractRecruitEntityMixin"],
-  "client": ["client.EntityRenderDispatcherMixin"],
-  "injectors": { "defaultRequire": 1 }
-}
