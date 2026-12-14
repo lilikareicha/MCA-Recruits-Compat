@@ -4,7 +4,7 @@ license="GPL-3.0"
 
 [[mods]]
 modId="mcarecruits"
-version="1.5.0"
+version="1.5.1"
 displayName="MCA Recruits"
 description="Villagers from MCA Reborn keep their look and name when they become Villager Recruits."
 

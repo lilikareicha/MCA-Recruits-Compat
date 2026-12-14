@@ -2,7 +2,7 @@
 
 Villagers from MCA Reborn keep their look and name when Villager Recruits turns them into recruits.
 
-Status: 1.5.0, not compiled or tested yet.
+Status: 1.5.1, not compiled or tested yet.
 
 ## What it does
 - When an MCA villager becomes a recruit (work table, hiring through a noble, or becoming a noble),
@@ -48,6 +48,10 @@ Status: 1.5.0, not compiled or tested yet.
   spouse) is within 16 blocks. Mourning: Weakness I for a minute when a relative dies, and the owner
   gets a message.
 - Config: serverconfig/mcarecruits-server.toml (per world) and config/mcarecruits-client.toml.
+
+### 1.5.1
+- MCA recruits are always fully grown. Random looks no longer come out as babies, and recruits that
+  got a baby look in 1.5 grow up the next time they load.
 
 ## Build it online (no installs)
 1. Make a new GitHub repository, for example `mca-recruits`.

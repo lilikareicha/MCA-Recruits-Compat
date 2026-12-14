@@ -27,14 +27,28 @@ public final class RecruitUpkeep {
     private RecruitUpkeep() {
     }
 
-    /** Recruits that weren't MCA villagers get a random MCA look when they first enter a world. */
+    /**
+     * Recruits that weren't MCA villagers get a random MCA look when they first enter a world.
+     * Looks that aren't fully grown (possible with 1.5's random looks) are grown up.
+     */
     public static void onJoin(EntityJoinLevelEvent event) {
         if (!(event.getLevel() instanceof ServerLevel)
-                || !(event.getEntity() instanceof AbstractRecruitEntity recruit)
-                || McaLook.get(recruit) != null
-                || !Config.get(Config.LOOKS_FOR_OTHER_RECRUITS)) {
+                || !(event.getEntity() instanceof AbstractRecruitEntity recruit)) {
             return;
         }
+        CompoundTag existing = McaLook.get(recruit);
+        if (existing != null) {
+            if (McaLook.isChildLook(existing)) {
+                try {
+                    CompoundTag adult = McaLook.asAdult(recruit.level(), existing);
+                    if (adult != null) McaLook.set(recruit, adult);
+                } catch (Exception e) {
+                    McaRecruits.LOGGER.error("Could not grow up the MCA look of recruit {}", recruit.getUUID(), e);
+                }
+            }
+            return;
+        }
+        if (!Config.get(Config.LOOKS_FOR_OTHER_RECRUITS)) return;
         try {
             CompoundTag look = McaLook.randomLook(recruit);
             if (look != null) McaLook.set(recruit, look);

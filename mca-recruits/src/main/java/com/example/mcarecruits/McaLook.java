@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -37,6 +38,28 @@ public final class McaLook {
         }
     }
 
+    /**
+     * Recruits are always fully grown. A fresh MCA villager starts at the newborn end of MCA's
+     * growth, and the hidden villagers never age, so set them to adult (MCA's own age reset).
+     */
+    private static void makeAdult(Entity entity) {
+        if (entity instanceof AgeableMob mob) {
+            mob.setAge(0);
+        }
+    }
+
+    /** True if a stored look is not fully grown (random looks from 1.5 could be). */
+    public static boolean isChildLook(CompoundTag look) {
+        return look.contains("GrowthAmount", Tag.TAG_ANY_NUMERIC) && look.getInt("GrowthAmount") < 0;
+    }
+
+    /** The same look, fully grown. */
+    @Nullable
+    public static CompoundTag asAdult(Level level, CompoundTag look) {
+        VillagerLike<?> villager = standIn(level, look); // standIn makes it adult
+        return villager == null ? null : villager.toNbtForConversion();
+    }
+
     @Nullable
     public static CompoundTag get(AbstractRecruitEntity recruit) {
         CompoundTag data = recruit.getPersistentData();
@@ -61,6 +84,7 @@ public final class McaLook {
         // A name stops MCA from picking one; the recruit keeps its own name anyway.
         entity.setCustomName(recruit.getCustomName() != null ? recruit.getCustomName() : recruit.getName());
         villager.initialize(MobSpawnType.NATURAL);
+        makeAdult(entity);
         return villager.toNbtForConversion();
     }
 
@@ -74,6 +98,7 @@ public final class McaLook {
         Entity entity = type.create(level);
         if (entity instanceof VillagerLike<?> villager) {
             villager.readNbtForConversion(look.copy());
+            makeAdult(entity);
             return villager;
         }
         McaRecruits.LOGGER.warn("MCA villager type {} not found", MCA_VILLAGER);
